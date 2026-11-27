@@ -1,5 +1,5 @@
 
-import { Routes, Route } from 'react-router'
+import { Routes, Route, Navigate } from 'react-router'
 
 import Navbar from './components/layout/Navbar'
 import Footer from './components/layout/Footer'
@@ -15,34 +15,114 @@ import Componentes from './features/componentes/Componentes'
 import Dashboard from './features/admin/Dashboard'
 import Clientes from './features/clientes/Clientes'
 import Proyectos from './features/proyectos/Proyectos'
+import Usuarios from './features/usuarios/Usuarios'
+
+import { AuthProvider } from './features/auth/AuthContext'
+import ProtectedRoute from './features/auth/ProtectedRoute'
+import Login from './features/auth/Login'
+
+import { CarritoProvider } from './features/catalogo/CarritoContext'
+import Catalogo from './features/catalogo/Catalogo'
+import Carrito from './features/pedidos/Carrito'
+import Pedidos from './features/pedidos/Pedidos'
 
 import './App.css'
 
 function App() {
   return (
-    <>
-      <ScrollToHash />
+    <AuthProvider>
+      <CarritoProvider>
+        <ScrollToHash />
 
-      <Navbar />
+        <Navbar />
 
-      <Routes>
-        {/* Portal público */}
-        <Route path="/" element={<Home />} />
-        <Route path="/nosotros" element={<Nosotros />} />
-        <Route path="/contacto" element={<Contacto />} />
-        <Route path="/tecnologias" element={<Tecnologias />} />
+        <Routes>
+          {/* Portal público */}
+          <Route path="/" element={<Home />} />
+          <Route path="/nosotros" element={<Nosotros />} />
+          <Route path="/contacto" element={<Contacto />} />
+          <Route path="/tecnologias" element={<Tecnologias />} />
 
-        {/* Área administrativa */}
-        <Route path="/admin" element={<Dashboard />} />
-        <Route path="/admin/componentes" element={<Componentes />} />
-        <Route path="/admin/proyectos" element={<Proyectos />} />
+          {/* Catálogo y sesión */}
+          <Route path="/catalogo" element={<Catalogo />} />
+          <Route path="/login" element={<Login />} />
 
-        {/* Clientes: conservar la ruta implementada por Vicente */}
-        <Route path="/clientes" element={<Clientes />} />
-      </Routes>
+          {/* Área autenticada (cualquier rol) */}
+          <Route
+            path="/carrito"
+            element={
+              <ProtectedRoute>
+                <Carrito />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/pedidos"
+            element={
+              <ProtectedRoute>
+                <Pedidos />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/proyectos"
+            element={
+              <ProtectedRoute>
+                <Proyectos />
+              </ProtectedRoute>
+            }
+          />
 
-      <Footer />
-    </>
+          {/* Panel interno: ADMIN y VENDEDOR */}
+          <Route
+            path="/admin"
+            element={
+              <ProtectedRoute roles={['ADMIN', 'VENDEDOR']}>
+                <Dashboard />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/componentes"
+            element={
+              <ProtectedRoute roles={['ADMIN', 'VENDEDOR']}>
+                <Componentes />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/proyectos"
+            element={
+              <ProtectedRoute roles={['ADMIN', 'VENDEDOR']}>
+                <Proyectos />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/clientes"
+            element={
+              <ProtectedRoute roles={['ADMIN', 'VENDEDOR']}>
+                <Clientes />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Administración de usuarios: solo ADMIN */}
+          <Route
+            path="/admin/usuarios"
+            element={
+              <ProtectedRoute roles={['ADMIN']}>
+                <Usuarios />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+
+        <Footer />
+      </CarritoProvider>
+    </AuthProvider>
   )
 }
 
