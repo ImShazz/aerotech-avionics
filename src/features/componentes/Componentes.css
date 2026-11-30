@@ -1,0 +1,15 @@
+/* Gestion de componentes del catalogo */
+
+#formulario-componentes {
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+}
+
+#formulario-componentes thead th {
+  background: #f8fafc;
+}
+
+.table code {
+  color: var(--color-secondary);
+  font-size: 0.82rem;
+}

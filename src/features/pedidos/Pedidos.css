@@ -1,0 +1,104 @@
+/* Ordenes de compra */
+
+.pedidos-page {
+  min-height: 70vh;
+}
+
+.pedidos-lista {
+  display: grid;
+  gap: 16px;
+}
+
+.pedido-tarjeta {
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 8px 20px rgba(15, 32, 52, 0.05);
+}
+
+.pedido-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.pedido-monto strong {
+  font-size: 1.2rem;
+  color: var(--color-primary);
+}
+
+.pedido-observaciones {
+  margin: 14px 0 0;
+  padding: 10px 14px;
+  border-left: 3px solid var(--color-accent);
+  background: #f8fafc;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.88rem;
+  color: #475569;
+}
+
+.pedido-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid #eef2f7;
+}
+
+.pedido-acciones .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.pedido-detalle {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px dashed #cbd5e1;
+}
+
+.pedido-detalle thead th {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #64748b;
+}
+
+.pedido-totales {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 18px;
+  max-width: 340px;
+  margin: 0 0 0 auto;
+}
+
+.pedido-totales dt {
+  font-weight: 500;
+  color: #475569;
+  margin: 0;
+}
+
+.pedido-totales dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 600;
+}
+
+.pedido-totales dt:last-of-type,
+.pedido-totales dd:last-of-type {
+  padding-top: 8px;
+  border-top: 1px solid #e2e8f0;
+  font-weight: 800;
+  color: var(--color-primary);
+}
+
+@media (max-width: 767px) {
+  .pedido-cabecera {
+    flex-direction: column;
+  }
+
+  .pedido-monto {
+    text-align: left !important;
+  }
+}

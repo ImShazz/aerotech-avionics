@@ -1,0 +1,13 @@
+/* Gestion de usuarios y roles */
+
+.usuarios-page {
+  min-height: 70vh;
+}
+
+.usuarios-page thead th {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #64748b;
+  background: #f8fafc;
+}
