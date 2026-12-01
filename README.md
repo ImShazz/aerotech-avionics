@@ -4,8 +4,10 @@ Frontend React del portal corporativo de aprovisionamiento de componentes de
 aviónica de **AeroTech Avionics**. Proyecto académico de **DSY1104 — Desarrollo
 Fullstack II (Duoc UC)**, integrado con una API REST en Spring Boot.
 
-- Frontend: <https://github.com/ImShazz/aerotech-avionics>
-- Backend: <https://github.com/ImShazz/aerotech-backend>
+- Frontend (código): <https://github.com/ImShazz/aerotech-avionics>
+- Backend (código): <https://github.com/ImShazz/aerotech-backend>
+- Aplicación en vivo: <https://nikon-monitoring-tests-boating.trycloudflare.com>
+- API en vivo: <https://nikon-monitoring-tests-boating.trycloudflare.com/api>
 - Documentación de integración: [`DOCUMENTO_INTEGRACION.md`](DOCUMENTO_INTEGRACION.md)
 - Documento de pruebas: [`DOCUMENTO_PRUEBAS.md`](DOCUMENTO_PRUEBAS.md)
 - Manual de usuario: [`MANUAL_USUARIO.md`](MANUAL_USUARIO.md)

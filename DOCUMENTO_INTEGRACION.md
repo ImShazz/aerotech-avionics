@@ -5,8 +5,11 @@
 **Equipo:** Moisés Pontigo · Matías Muñoz · Vicente Bahamondes  
 **Repositorios:**
 
-- Frontend: <https://github.com/ImShazz/aerotech-avionics>
-- Backend: <https://github.com/ImShazz/aerotech-backend>
+- Frontend (código): <https://github.com/ImShazz/aerotech-avionics>
+- Backend (código): <https://github.com/ImShazz/aerotech-backend>
+- Aplicación en vivo: <https://nikon-monitoring-tests-boating.trycloudflare.com>
+- API en vivo: <https://nikon-monitoring-tests-boating.trycloudflare.com/api>
+- Swagger en vivo: <https://nikon-monitoring-tests-boating.trycloudflare.com/swagger-ui.html>
 
 ---
 
