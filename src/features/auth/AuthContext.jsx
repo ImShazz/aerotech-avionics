@@ -9,7 +9,7 @@ import { authService } from '../../services/authService'
  * El access token JWT vive solo en memoria (nunca en localStorage).
  * El refresh token vive en una cookie HttpOnly manejada por Spring,
  * por lo que al recargar la pagina se reconstruye la sesion con
- * POST /api/auth/refresh.
+ * POST /api/tienda/sesion/refresh.
  */
 const AuthContext = createContext({
   usuario: null,
@@ -33,8 +33,9 @@ export function AuthProvider({ children }) {
     configurarApi({
       onRefresh: async () => {
         const data = await authService.refresh()
+        if (data?.accessToken) setAccessToken(data.accessToken)
         if (data?.usuario) setUsuario(data.usuario)
-        return Boolean(data)
+        return Boolean(data?.accessToken)
       },
       onUnauthorized: limpiarSesion,
     })
@@ -45,13 +46,15 @@ export function AuthProvider({ children }) {
     // misma promesa de refresh para no rotar el token dos veces (deteccion
     // de reuso) y para que el segundo montaje tambien cierre "cargando".
     if (!refrescoPromesa.current) {
-      refrescoPromesa.current = authService.refresh()
+      // Una visita sin cookie es anónima y el servidor responde 401.
+      refrescoPromesa.current = authService.refresh().catch(() => null)
     }
 
     let activo = true
 
     refrescoPromesa.current
       .then((data) => {
+        if (activo && data?.accessToken) setAccessToken(data.accessToken)
         if (activo && data?.usuario) setUsuario(data.usuario)
       })
       .finally(() => {
@@ -65,6 +68,7 @@ export function AuthProvider({ children }) {
 
   const iniciarSesion = useCallback(async (email, password) => {
     const data = await authService.login(email, password)
+    if (data?.accessToken) setAccessToken(data.accessToken)
     setUsuario(data.usuario)
     return data.usuario
   }, [])
