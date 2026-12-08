@@ -74,24 +74,41 @@ async function compra(p){
   const pedido = await accion(p,'POST',()=>p.locator('button[type=submit]').click())
   await p.getByRole('heading',{name:'Orden de compra generada'}).waitFor()
   await foto(p,'confirmacion-venta')
-  return pedido.numeroOrden
+  return pedido
+}
+async function verificarStock(p,codigo,etapa){
+  await p.goto(url+'/admin/componentes')
+  await p.locator('#buscar-componente').fill(codigo)
+  const fila = p.getByRole('row').filter({hasText:codigo})
+  const valor = parseInt(await fila.getByRole('cell').nth(5).innerText(),10)
+  assert.ok(Number.isInteger(valor))
+  await foto(p,'stock-'+etapa)
+  console.log(`${codigo} · ${etapa}: ${valor} unidades`)
+  return valor
 }
 try {
   const admin=await pagina('ADMIN')
+  await admin.goto(url+'/')
+  await admin.locator('h1').first().waitFor()
+  await foto(admin,'inicio')
   for(const spec of specs) await mantenimiento(admin,spec)
   const cli=await pagina('CLIENTE')
-  await cli.goto(url+'/admin')
+  await cli.goto(url+'/pedidos')
+  await cli.locator('article').first().waitFor()
   await cli.reload()
+  await cli.locator('article').first().waitFor()
   await cli.getByRole('button',{name:'Cerrar sesión'}).waitFor()
   await foto(cli,'sesion-cliente-recargada')
   await cli.goto(url+'/admin/usuarios')
   await cli.getByRole('heading',{name:'Acceso restringido'}).waitFor()
   await foto(cli,'acceso-restringido')
   const tarjeta=(p,n)=>p.locator('article').filter({hasText:n})
-  const temporal=await compra(cli)
+  const {numeroOrden:temporal}=await compra(cli)
   await cli.goto(url+'/pedidos')
   await accion(cli,'DELETE',()=>tarjeta(cli,temporal).getByRole('button',{name:/Eliminar/}).click())
-  const numero=await compra(cli)
+  const {numeroOrden:numero,detalles}=await compra(cli)
+  const {codigo,cantidad}=detalles[0]
+  const inicial=await verificarStock(admin,codigo,'inicial')
   await cli.goto(url+'/pedidos')
   const miPedido=tarjeta(cli,numero)
   await miPedido.getByRole('button',{name:/Editar/}).click()
@@ -104,6 +121,7 @@ try {
     await accion(ven,'PATCH',()=>tarjeta(ven,numero).getByRole('button',{name:etiqueta,exact:true}).click())
     await foto(ven,'estado-'+etiqueta.replace(' ','-'))
   }
+  assert.equal(await verificarStock(admin,codigo,'descontado'),inicial-cantidad)
   await cli.reload()
   await accion(cli,'POST',()=>miPedido.getByRole('button',{name:/Solicitar devolución/}).click())
   await cli.getByText(`Devolución solicitada para ${numero}.`).waitFor()
@@ -113,6 +131,7 @@ try {
   await accion(ven,'PATCH',()=>devolucion.getByRole('button',{name:'Aprobar'}).click())
   await ven.locator('.alert-success').waitFor()
   await foto(ven,'devolucion-aprobada')
+  assert.equal(await verificarStock(admin,codigo,'repuesto'),inicial)
   await ven.goto(url+'/admin/reportes')
   await ven.getByText('Total vendido',{exact:true}).waitFor()
   await foto(ven,'reporte-verificado')
