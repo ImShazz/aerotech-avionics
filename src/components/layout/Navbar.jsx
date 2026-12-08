@@ -1,5 +1,4 @@
-
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { NavLink, Link, useNavigate } from 'react-router'
 
 import {
@@ -15,6 +14,7 @@ import {
   Users,
   LogOut,
   LayoutDashboard,
+  BarChart3,
 } from 'lucide-react'
 
 import { useAuth } from '../../features/auth/AuthContext'
@@ -52,6 +52,7 @@ function Navbar() {
         ...(usuario.rol !== 'CLIENTE'
           ? [
               { nombre: 'PANEL', ruta: '/admin', Icono: LayoutDashboard },
+              { nombre: 'REPORTES', ruta: '/admin/reportes', Icono: BarChart3 },
               { nombre: 'PROYECTOS', ruta: '/admin/proyectos', Icono: FolderKanban },
               { nombre: 'CLIENTES', ruta: '/clientes', Icono: Building2 },
             ]

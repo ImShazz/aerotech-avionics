@@ -9,7 +9,7 @@ export default defineConfig({
       // En desarrollo el frontend y el backend se ven como un solo origen.
       // Esto permite que la cookie HttpOnly del refresh token funcione sin CORS.
       '/api': {
-        target: 'http://localhost:8080',
+        target: process.env.GATEWAY_URL || 'http://localhost:8080',
         changeOrigin: false,
       },
     },

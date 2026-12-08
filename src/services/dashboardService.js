@@ -1,7 +1,7 @@
-import { apiRequest } from './api'
+﻿import { apiRequest } from './api'
 
 export const dashboardService = {
   resumen() {
-    return apiRequest('/dashboard/resumen')
+    return apiRequest('/panel/resumen')
   },
 }

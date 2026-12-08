@@ -1,4 +1,4 @@
-const API_URL = (import.meta.env.VITE_API_URL || '/api').replace(/\/$/, '')
+﻿const API_URL = (import.meta.env.VITE_API_URL || '/api/tienda').replace(/\/$/, '')
 
 let accessToken = null
 let refreshHandler = null
@@ -115,7 +115,7 @@ export function construirQuery(parametros = {}) {
 
 async function leerCuerpo(response) {
   const tipo = response.headers.get('content-type') || ''
-  if (tipo.includes('application/json')) {
+  if (tipo.includes('application/json') || tipo.includes('+json')) {
     try {
       return await response.json()
     } catch {

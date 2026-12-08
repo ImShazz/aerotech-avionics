@@ -1,4 +1,4 @@
-import { apiRequest, construirQuery } from './api'
+﻿import { apiRequest, construirQuery } from './api'
 
 export const proyectoService = {
   listar({ q = '', clienteId = '', estado = '', page = 0, size = 100 } = {}) {

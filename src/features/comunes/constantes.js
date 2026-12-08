@@ -1,4 +1,4 @@
-export const CATEGORIAS = [
+﻿export const CATEGORIAS = [
   { valor: 'NAVEGACION', etiqueta: 'Navegación' },
   { valor: 'COMUNICACIONES', etiqueta: 'Comunicaciones' },
   { valor: 'INSTRUMENTACION', etiqueta: 'Instrumentación' },
@@ -21,6 +21,14 @@ export const ESTADOS_PEDIDO = [
   { valor: 'ENTREGADO', etiqueta: 'Entregado', clase: 'success' },
   { valor: 'RECHAZADO', etiqueta: 'Rechazado', clase: 'danger' },
   { valor: 'CANCELADO', etiqueta: 'Cancelado', clase: 'secondary' },
+  { valor: 'DEVUELTO', etiqueta: 'Devuelto', clase: 'dark' },
+]
+
+export const ESTADOS_DEVOLUCION = [
+  { valor: 'SOLICITADA', etiqueta: 'Solicitada', clase: 'warning' },
+  { valor: 'APROBADA', etiqueta: 'Aprobada', clase: 'info' },
+  { valor: 'RECHAZADA', etiqueta: 'Rechazada', clase: 'danger' },
+  { valor: 'COMPLETADA', etiqueta: 'Completada', clase: 'success' },
 ]
 
 export const ESTADOS_PROYECTO = [

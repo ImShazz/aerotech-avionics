@@ -1,3 +1,10 @@
+# AeroTech Avionics — Evaluación Final Transversal (DSY1104)
+
+La versión local usa React :5173 → Gateway :8080 → auth :8081 / catálogo :8082 / ventas :8083. Coloca los repositorios en carpetas hermanas con sus nombres originales. Desde el directorio padre ejecuta `powershell -ExecutionPolicy Bypass -File .\aerotech-backend\iniciar-local.ps1` (Java 21 y Node 24). Swagger está en `/swagger-ui.html` de cada servicio de negocio. Para pruebas y cobertura consulta LEEME_ENTREGA.md en la entrega EFT.
+
+---
+## Archivo histórico: entrega anterior
+Los puertos, enlaces de nube, comandos y resultados siguientes corresponden a la etapa anterior, no a las instrucciones de arranque de la EFT.
 # AeroTech Avionics — Portal B2B de aviónica
 
 Frontend React del portal corporativo de aprovisionamiento de componentes de

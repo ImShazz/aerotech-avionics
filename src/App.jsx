@@ -1,5 +1,4 @@
-
-import { Routes, Route, Navigate } from 'react-router'
+﻿import { Routes, Route, Navigate } from 'react-router'
 
 import Navbar from './components/layout/Navbar'
 import Footer from './components/layout/Footer'
@@ -13,6 +12,7 @@ import Tecnologias from './features/tecnologias/Tecnologias'
 import Componentes from './features/componentes/Componentes'
 
 import Dashboard from './features/admin/Dashboard'
+import ReportesVentas from './features/admin/ReportesVentas'
 import Clientes from './features/clientes/Clientes'
 import Proyectos from './features/proyectos/Proyectos'
 import Usuarios from './features/usuarios/Usuarios'
@@ -79,6 +79,14 @@ function App() {
             element={
               <ProtectedRoute roles={['ADMIN', 'VENDEDOR']}>
                 <Dashboard />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/reportes"
+            element={
+              <ProtectedRoute roles={['ADMIN', 'VENDEDOR']}>
+                <ReportesVentas />
               </ProtectedRoute>
             }
           />
